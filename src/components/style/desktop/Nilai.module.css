@@ -1,0 +1,180 @@
+.nilaiSection {
+  background-color: #ffffff;
+  width: 100%;
+  /* padding: 4rem 6rem 0rem 0rem; */
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+  align-items: flex-start;
+}
+
+.nilaiHeaderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nilaiBadge {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  font-size: 3rem; /* 48px from Figma */
+  color: #000000;
+  letter-spacing: -0.01em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.nilaiTitle {
+  font-family: var(--font-tempting), sans-serif;
+  font-weight: 400;
+  font-size: 6rem; /* 96px from Figma */
+  background: linear-gradient(90deg, #155C9D 0%, #2F83AF 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.1;
+  padding: 2rem 5rem 1.5rem 3.5rem;
+  margin-top: -2.3rem;   
+  margin-bottom: -3.5rem;   
+  margin-left: -5.5rem;
+}
+
+.nilaiList {
+  position: relative; /* Crucial for absolute timeline line tracking */
+  display: flex;
+  flex-direction: column;
+  gap: 5.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timelineLine {
+  position: absolute;
+  left: 18px; /* Perfectly aligned with the center of the 36px numberBox */
+  top: 18px; /* Starts at the center of the first bullet box */
+  bottom: 18px; /* Ends exactly at the center of the last bullet box */
+  width: 2px;
+  background-color: #155C9D;
+  z-index: 1;
+}
+
+.nilaiItemBlock {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 2.25rem;
+  width: 100%;
+  position: relative;
+  z-index: 2; /* Sits above the timeline line */
+}
+
+.bulletCol {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.numberBox {
+  width: 36px;
+  height: 36px;
+  border: 1.319px solid #155C9D;
+  background: #155C9D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+  position: relative;
+}
+
+.numberText {
+  color: #D9D9D9;
+  font-family: var(--font-sometype-mono), monospace;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.itemTitle {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  font-size: 2rem; /* 32px from Figma */
+  font-style: italic;
+  color: #000000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.itemDetailsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.detailLabel {
+  font-family: var(--font-sometype-mono), monospace;
+  font-weight: 700;
+  font-size: 1.25rem; /* 20px from Figma */
+  color: #000000;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.detailText {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 500;
+  font-size: 1.25rem; /* 20px from Figma */
+  color: #000000;
+  line-height: 1.5;
+  text-align: justify;
+  margin: 0;
+}
+
+/* Responsiveness overrides for laptops and tablets */
+@media (max-width: 1200px) {
+  .nilaiSection {
+    padding: 5rem 4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .timelineLine {
+    display: none; /* Hide timeline line on smaller layout collapses */
+  }
+  
+  .nilaiItemBlock {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .detailRow {
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+  }
+  
+  .nilaiBadge {
+    font-size: 2.25rem;
+  }
+  
+  .nilaiTitle {
+    font-size: 4.5rem;
+  }
+}

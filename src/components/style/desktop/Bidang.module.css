@@ -1,0 +1,404 @@
+.bidangPage {
+  background-color: #f0f0f0;
+  color: #000000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.mainContent {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.pageTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 3.5rem;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Department Selector Pills */
+.divisionSelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 3.5rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.selectorButton {
+  font-family: var(--font-montserrat);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 24px;
+  padding: 0.65rem 1.6rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid rgba(21, 92, 157, 0.25);
+  outline: none;
+}
+
+.selectorActive {
+  background: linear-gradient(135deg, #155c9d 0%, #2f83af 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(21, 92, 157, 0.3);
+  transform: translateY(-1px);
+}
+
+.selectorInactive {
+  background-color: #ffffff;
+  color: #155c9d;
+}
+
+.selectorInactive:hover {
+  background-color: #f7f7f7;
+  border-color: #155c9d;
+  transform: translateY(-1px);
+}
+
+/* Watermark Background */
+.watermarkContainer {
+  position: absolute;
+  top: 150px;
+  left: 50px;
+  width: 1200px;
+  height: 600px;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.watermarkE {
+  font-family: var(--font-tempting);
+  font-size: 15rem;
+  background: linear-gradient(90deg, #155c9d 0%, #2f83af 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(8px);
+  position: absolute;
+  left: 0;
+  top: 72px;
+}
+
+.watermarkK {
+  font-family: var(--font-tempting);
+  font-size: 15rem;
+  color: #155c9d;
+  filter: blur(8px);
+  position: absolute;
+  left: 319px;
+  top: 311px;
+}
+
+.watermarkSkalasi {
+  font-family: var(--font-tempting);
+  font-size: 15rem;
+  background: linear-gradient(90deg, #155c9d 0%, #2f83af 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(8px);
+  position: absolute;
+  left: 415px;
+  top: 0;
+}
+
+.watermarkArya {
+  font-family: var(--font-tempting);
+  font-size: 15rem;
+  background: linear-gradient(90deg, #155c9d 0%, #2f83af 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(8px);
+  position: absolute;
+  left: 721px;
+  top: 155px;
+}
+
+/* Tab Switcher */
+.tabSwitcher {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+.tabButton {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  border: 2.5px solid #155c9d;
+  border-radius: 34px;
+  padding: 0.75rem 2.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.tabActive {
+  background-color: #f0f0f0;
+  color: #155c9d;
+  box-shadow: 0 0 15px rgba(47, 131, 175, 0.45);
+}
+
+.tabInactive {
+  background-color: #ffffff;
+  color: #155c9d;
+}
+
+.tabInactive:hover {
+  background-color: #fcfcfc;
+  transform: translateY(-1px);
+}
+
+/* Main Image */
+.imageSection {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5rem;
+}
+
+.mainImageWrapper {
+  width: 856px;
+  height: 426px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Description Content */
+.textContainer {
+  max-width: 1096px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.roleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-left: 4px solid #155c9d;
+  padding-left: 2.5rem;
+}
+
+.roleTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.roleDesc {
+  font-family: var(--font-montserrat);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #1e1e1e;
+  text-align: justify;
+}
+
+.roleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+.roleListItem {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #1e1e1e;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.listBullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #155c9d;
+  flex-shrink: 0;
+}
+
+/* Members Content - Figma Pop-out Card Design */
+.membersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 4rem 3rem;
+  max-width: 1096px;
+  margin: 0 auto;
+  margin-top: 4rem;
+  justify-items: center;
+}
+
+.cardContainer {
+  width: 280px;
+  height: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2rem;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  margin-top: 2rem; /* Add spacing for potential popout overflow */
+}
+
+.cardContainer:hover {
+  transform: translateY(-5px);
+}
+
+.cardContainer:hover .memberCardBg {
+  box-shadow: 12px 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.memberCardBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 31px;
+  background: linear-gradient(180deg, #155c9d 0%, #072037 100%);
+  box-shadow: 12px 10px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Watermark in Card Background */
+.cardWatermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 31px;
+}
+
+.cardWatermarkText {
+  font-family: var(--font-tempting);
+  font-size: 5rem;
+  color: #f0f0f0;
+  filter: blur(4px);
+  position: absolute;
+  transform: rotate(-19.57deg);
+  white-space: nowrap;
+  top: 40px;
+  left: -20px;
+}
+
+/* Member Photo (Pop-out / overlay) */
+.memberPhotoWrapper {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px; /* wider than card for popout effect */
+  height: 320px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.memberPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Fallback Initials Avatar */
+.memberAvatarFallback {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-montserrat);
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 7rem;
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Bottom Fade Overlay */
+.cardFadeOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(180deg, rgba(7, 32, 55, 0) 0%, #072037 100%);
+  border-radius: 0 0 31px 31px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Name and Role */
+.memberInfoBlock {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.memberName {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.memberRole {
+  font-family: var(--font-sometype-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,132 @@
+/* CSS Modules for Mobile Budaya (Cabinet Culture) Component */
+
+.budayaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.budayaHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.budayaTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.budayaSubtitle {
+  font-family: var(--font-tempting);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  background: linear-gradient(90deg, #155c9d 0%, #2f83af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 0.5rem 1rem 1rem 2rem;
+  margin-left: -2rem;
+}
+
+/* Culture list */
+.cultureList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.cultureItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-left: 2px solid #155c9d;
+  padding-left: 1.25rem;
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.numberBox {
+  width: 32px;
+  height: 32px;
+  background-color: #155c9d;
+  border: 1.319px solid #155c9d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.numberLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #d9d9d9;
+}
+
+.itemTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.coreDesc {
+  font-family: var(--font-montserrat);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #000000;
+  text-align: justify;
+}
+
+.relevanceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.relevanceLabel {
+  font-family: var(--font-sometype-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000000;
+}
+
+.relevanceText {
+  font-family: var(--font-montserrat);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #000000;
+  text-align: justify;
+}
+
+/* Secondary values inside culture */
+.valBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.valRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

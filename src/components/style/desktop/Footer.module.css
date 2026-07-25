@@ -1,0 +1,158 @@
+/* CSS Module for Desktop Footer */
+
+.footer {
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-top: 0.5px solid rgba(100, 100, 100, 0.57);
+  position: relative;
+}
+
+.footerMain {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4rem;
+}
+
+.footerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.footerHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footerLogoCircle {
+  width: 70px;
+  height: 70px;
+  background-color: #ffffff;
+  border-radius: var(--radius-full);
+}
+
+.footerBrandContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.footerBrandTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #000000;
+  line-height: 1;
+}
+
+.footerBrandSubtitle {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+  color: #000000;
+  margin-top: 0.25rem;
+}
+
+.footerDesc {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+  color: #000000;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.footerSocials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.socialCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  border: 0.5px solid rgba(100, 100, 100, 0.31);
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.socialCircle:hover {
+  border-color: #155c9d;
+  background-color: rgba(21, 92, 157, 0.05);
+  transform: translateY(-2px);
+}
+
+.socialIcon {
+  width: 22px;
+  height: 22px;
+  stroke: rgba(100, 100, 100, 0.57);
+}
+
+.socialCircle:hover .socialIcon {
+  stroke: #155c9d;
+}
+
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footerColTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000000;
+}
+
+.footerColText {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+  color: #000000;
+  line-height: 1.6;
+}
+
+.footerMailLink {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+  color: #000000;
+  display: block;
+}
+
+.footerMailLink:hover {
+  color: #155c9d;
+}
+
+.footerContactUs {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #000000;
+  margin-top: 1rem;
+  display: inline-block;
+}
+
+.footerContactUs:hover {
+  color: #2f83af;
+}
+
+.footerBottom {
+  width: 100%;
+  height: 52px;
+  background-color: #155c9d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rem;
+  color: #ffffff;
+}
+
+.footerBottomText {
+  font-family: var(--font-sometype-mono);
+  font-size: 1rem;
+}

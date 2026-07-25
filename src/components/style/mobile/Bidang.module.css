@@ -1,0 +1,328 @@
+.bidangPage {
+  background-color: #f0f0f0;
+  color: #000000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent {
+  padding: 3rem 1.5rem;
+  flex: 1;
+}
+
+.pageHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pageTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 2rem;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Department Selector Scroll List */
+.divisionSelector {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.5rem 1.5rem 1rem 1.5rem;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  margin-bottom: 2.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+
+.divisionSelector::-webkit-scrollbar {
+  display: none; /* Safari & Chrome */
+}
+
+.selectorButton {
+  font-family: var(--font-montserrat);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  border: 1.5px solid rgba(21, 92, 157, 0.25);
+  outline: none;
+  flex-shrink: 0;
+}
+
+.selectorActive {
+  background: linear-gradient(135deg, #155c9d 0%, #2f83af 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(21, 92, 157, 0.2);
+}
+
+.selectorInactive {
+  background-color: #ffffff;
+  color: #155c9d;
+}
+
+/* Tab Switcher */
+.tabSwitcher {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.tabButton {
+  font-family: var(--font-sometype-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2px solid #155c9d;
+  border-radius: 34px;
+  padding: 0.5rem 1.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.tabActive {
+  background-color: #f0f0f0;
+  color: #155c9d;
+  box-shadow: 0 0 10px rgba(47, 131, 175, 0.35);
+}
+
+.tabInactive {
+  background-color: #ffffff;
+  color: #155c9d;
+}
+
+/* Main Image */
+.imageSection {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.mainImageWrapper {
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 856 / 426;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Description Content */
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.roleSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-left: 3px solid #155c9d;
+  padding-left: 1.25rem;
+}
+
+.roleTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.roleDesc {
+  font-family: var(--font-montserrat);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1e1e1e;
+  text-align: justify;
+}
+
+.roleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.roleListItem {
+  font-family: var(--font-montserrat);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1e1e1e;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.listBullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #155c9d;
+  flex-shrink: 0;
+}
+
+/* Members Content - Figma Pop-out Card Design (Mobile Scaled) */
+.membersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 3rem 2rem;
+  margin-top: 3rem;
+  justify-items: center;
+}
+
+.cardContainer {
+  width: 240px;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 1.5rem;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  margin-top: 1.5rem;
+}
+
+.cardContainer:hover {
+  transform: translateY(-5px);
+}
+
+.cardContainer:hover .memberCardBg {
+  box-shadow: 8px 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.memberCardBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #155c9d 0%, #072037 100%);
+  box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Watermark in Card Background */
+.cardWatermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.cardWatermarkText {
+  font-family: var(--font-tempting);
+  font-size: 4.2rem;
+  color: #f0f0f0;
+  filter: blur(3px);
+  position: absolute;
+  transform: rotate(-19.57deg);
+  white-space: nowrap;
+  top: 30px;
+  left: -15px;
+}
+
+/* Member Photo (Pop-out / overlay) */
+.memberPhotoWrapper {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 270px; /* wider than card for popout effect */
+  height: 270px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.memberPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Fallback Initials Avatar */
+.memberAvatarFallback {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-montserrat);
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-bottom: 5.5rem;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Bottom Fade Overlay */
+.cardFadeOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(7, 32, 55, 0) 0%, #072037 100%);
+  border-radius: 0 0 24px 24px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Name and Role */
+.memberInfoBlock {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 0 0.75rem;
+}
+
+.memberName {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+}
+
+.memberRole {
+  font-family: var(--font-sometype-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

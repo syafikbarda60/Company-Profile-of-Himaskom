@@ -1,0 +1,265 @@
+/* CSS Module for Desktop Header */
+
+.header {
+  width: 100%;
+  height: 116px;
+  background: linear-gradient(90deg, #1e1e1e 0%, #2f83af 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 4rem;
+  color: #f0f0f0;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.headerMainBar {
+  width: 100%;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.logoImg {
+  width: 59px;
+  height: 60px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.logoTextContainer {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.logoTitle {
+  font-family: var(--font-montserrat);
+  font-weight: 900;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f0f0f0;
+}
+
+.logoSubtitle {
+  font-family: var(--font-spline-sans-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: #f0f0f0;
+  margin-top: 0.25rem;
+}
+
+.navSection {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.navEst {
+  font-family: var(--font-roboto-mono);
+  font-size: 0.75rem;
+  color: rgba(240, 240, 240, 0.8);
+}
+
+.navLinksList {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.navLink {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  color: #f0f0f0;
+  letter-spacing: 0.05em;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.navLink:hover,
+.activeNavLink {
+  color: #2f83af;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: #2f83af;
+  transition: var(--transition-smooth);
+}
+
+.navLink:hover::after,
+.activeNavLink::after {
+  width: 100%;
+}
+
+/* Specific active rule for navigation link */
+.activeNavLink::after {
+  width: 100%;
+  background-color: #2f83af;
+}
+
+.visitStoreBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(98deg, #2c7196 -1.41%, #2f83af 101.01%);
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.visitStoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(47, 131, 175, 0.4);
+}
+
+.visitStoreText {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #d9d9d9 0%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cartIcon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Dropdown Menu Styles */
+.navItemWithDropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Dropdown Section integrated into header (Horizontal Text + Description Version) */
+.dropdownContainer {
+  width: 100%;
+  display: flex;
+  justify-content: left;
+  padding: 0.1rem 0 0.6rem 0;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.dropdownHorizontalLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 960px;
+}
+
+.plainLinkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  flex: 1;
+}
+
+.linkHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.linkBullet {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #2f83af;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.plainLinkItem:hover .linkBullet {
+  background-color: #ffffff;
+}
+
+.linkTitle {
+  font-family: var(--font-montserrat), sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.plainLinkItem:hover .linkTitle {
+  color: #2f83af;
+}
+
+.linkDescription {
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: rgba(240, 240, 240, 0.55);
+  margin: 0;
+  padding-left: 0.65rem; /* Align text under title starting letter */
+  line-height: 1.35;
+  text-align: left;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.plainLinkItem:hover .linkDescription {
+  color: rgba(240, 240, 240, 0.85);
+}
+
+.navSeparatorLine {
+  width: 1px;
+  height: 22px;
+  background-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+/* Caret Icon Styles */
+.caretIcon {
+  width: 14px;
+  height: 14px;
+  margin-left: 0.45rem;
+  stroke: currentColor;
+  transition: transform 0.3s ease;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.caretRotated {
+  transform: rotate(180deg);
+}
+
+.navLinkDropdownToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
