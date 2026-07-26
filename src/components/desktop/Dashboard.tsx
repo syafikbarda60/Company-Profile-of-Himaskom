@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DesktopHeader from "./Header";
 import DesktopFooter from "./Footer";
 import styles from "../style/desktop/Dashboard.module.css";
+import { latestUpdates, infoLomba, galleryImages, companyProfileVideo, podcastData } from "@/data/siteData";
 
 export default function DesktopDashboard() {
+  const router = useRouter();
   const handleScrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -134,43 +137,30 @@ export default function DesktopDashboard() {
             </div>
 
             <div className={styles.cardsGrid}>
-              {/* Card 1 */}
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/4b10174df7fcbc750eb2099d9ba6d96b67de89fe?width=1128" 
-                  alt="Workshop IoT" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>ACADEMIC</span>
+              {latestUpdates.map((update, idx) => (
+                <div 
+                  key={`update-${idx}`} 
+                  className={styles.updateCard}
+                  onClick={() => router.push(`/artikel/${update.id}`)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img 
+                    className={styles.cardImage} 
+                    src={update.image} 
+                    alt={update.title} 
+                  />
+                  <div className={styles.cardOverlay}>
+                    <div className={styles.cardBadge}>
+                      <span className={styles.cardBadgeText}>{update.badge}</span>
+                    </div>
+                    <h3 className={styles.cardTitle}>{update.title}</h3>
+                    <p className={styles.cardDesc}>
+                      {update.desc}
+                    </p>
+                    <span className={styles.cardDate}>{update.date}</span>
                   </div>
-                  <h3 className={styles.cardTitle}>Workshop Internet of Things (IoT) 2024</h3>
-                  <p className={styles.cardDesc}>
-                    Mengenal lebih dalam tentang implementasi sensor dan kontrol jarak jauh menggunakan NodeMCU.
-                  </p>
-                  <span className={styles.cardDate}>12 MEI 2026</span>
                 </div>
-              </div>
-
-              {/* Card 2 */}
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/4b10174df7fcbc750eb2099d9ba6d96b67de89fe?width=1128" 
-                  alt="Workshop IoT 2" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>ACADEMIC</span>
-                  </div>
-                  <h3 className={styles.cardTitle}>Workshop Internet of Things (IoT) 2024</h3>
-                  <p className={styles.cardDesc}>
-                    Mengenal lebih dalam tentang implementasi sensor dan kontrol jarak jauh menggunakan NodeMCU.
-                  </p>
-                  <span className={styles.cardDate}>12 MEI 2026</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -184,43 +174,30 @@ export default function DesktopDashboard() {
             </div>
 
             <div className={styles.cardsGrid}>
-              {/* Card 1 */}
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/7df82e666a7b74495c2b0d36746ef7414bc7cbe3?width=1128" 
-                  alt="Lomba 1" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>COMPETITION</span>
+              {infoLomba.map((lomba, idx) => (
+                <div 
+                  key={`lomba-${idx}`} 
+                  className={styles.updateCard}
+                  onClick={() => router.push(`/artikel/${lomba.id}`)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img 
+                    className={styles.cardImage} 
+                    src={lomba.image} 
+                    alt={lomba.title} 
+                  />
+                  <div className={styles.cardOverlay}>
+                    <div className={styles.cardBadge}>
+                      <span className={styles.cardBadgeText}>{lomba.badge}</span>
+                    </div>
+                    <h3 className={styles.cardTitle}>{lomba.title}</h3>
+                    <p className={styles.cardDesc}>
+                      {lomba.desc}
+                    </p>
+                    <span className={styles.cardDate}>{lomba.date}</span>
                   </div>
-                  <h3 className={styles.cardTitle}>Gemastik XIX 2026</h3>
-                  <p className={styles.cardDesc}>
-                    Persiapkan tim terbaikmu untuk bersaing di ajang divisi pemrograman dan IoT tingkat nasional.
-                  </p>
-                  <span className={styles.cardDate}>24 AGUSTUS 2026</span>
                 </div>
-              </div>
-
-              {/* Card 2 */}
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/7df82e666a7b74495c2b0d36746ef7414bc7cbe3?width=1128" 
-                  alt="Lomba 2" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>COMPETITION</span>
-                  </div>
-                  <h3 className={styles.cardTitle}>Gemastik XIX 2026</h3>
-                  <p className={styles.cardDesc}>
-                    Persiapkan tim terbaikmu untuk bersaing di ajang divisi pemrograman dan IoT tingkat nasional.
-                  </p>
-                  <span className={styles.cardDate}>24 AGUSTUS 2026</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -237,58 +214,39 @@ export default function DesktopDashboard() {
           <div className={styles.galleryGrid}>
             {/* Column 1 */}
             <div className={styles.galleryCol}>
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/4cc5ea980c2d5691be941497b7afd164a06fd989?width=532" 
-                alt="Gallery 1" 
-              />
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/def4ddb710cad17e4d425add92ba4c36035f33a4?width=532" 
-                alt="Gallery 2" 
-              />
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/9ca5bf7de08b104da1c33c4bda34705b2fd947eb?width=532" 
-                alt="Gallery 3" 
-              />
+              {galleryImages.col1.map((img, idx) => (
+                <img 
+                  key={`col1-${idx}`}
+                  className={styles.galleryImgShadow} 
+                  src={img.src} 
+                  alt={img.alt} 
+                />
+              ))}
             </div>
             
             {/* Column 2 (Middle) */}
             <div className={styles.galleryColMiddle}>
-              <div className={styles.galleryMaskContainer}>
-                <img 
-                  className={styles.galleryImgMasked} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/d75fba9a33be176813554cfccca0e0fa2224d69c?width=875" 
-                  alt="Gallery 4" 
-                />
-              </div>
-              <div className={styles.galleryMaskContainer}>
-                <img 
-                  className={styles.galleryImgMasked} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/d75fba9a33be176813554cfccca0e0fa2224d69c?width=875" 
-                  alt="Gallery 5" 
-                />
-              </div>
+              {galleryImages.col2.map((img, idx) => (
+                <div key={`col2-${idx}`} className={styles.galleryMaskContainer}>
+                  <img 
+                    className={styles.galleryImgMasked} 
+                    src={img.src} 
+                    alt={img.alt} 
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Column 3 */}
             <div className={styles.galleryCol}>
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/26ce25a6883912cc45ca2667903c887010ef3755?width=532" 
-                alt="Gallery 6" 
-              />
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/28da21ba7352d97b033e41d680c87ee51105ed53?width=532" 
-                alt="Gallery 7" 
-              />
-              <img 
-                className={styles.galleryImgShadow} 
-                src="https://api.builder.io/api/v1/image/assets/TEMP/37f962257bf0ae401f9577201f9f60e3def1dff4?width=532" 
-                alt="Gallery 8" 
-              />
+              {galleryImages.col3.map((img, idx) => (
+                <img 
+                  key={`col3-${idx}`}
+                  className={styles.galleryImgShadow} 
+                  src={img.src} 
+                  alt={img.alt} 
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -305,7 +263,7 @@ export default function DesktopDashboard() {
           <div className={styles.videoWrapper} onClick={() => alert("Menampilkan video profil kabinet...")}>
             <img 
               className={styles.videoThumbnail} 
-              src="https://api.builder.io/api/v1/image/assets/TEMP/049acb280b18e4414da08d88d56c71301f45e978?width=1957" 
+              src={companyProfileVideo.thumbnail} 
               alt="Video Thumbnail" 
             />
             <svg 
@@ -335,12 +293,12 @@ export default function DesktopDashboard() {
           <div className={styles.podcastPlayer}>
             <img 
               className={styles.podcastCover} 
-              src="https://api.builder.io/api/v1/image/assets/TEMP/0198523cf679b61c923104bb61dcb5a3f40b677a?width=432" 
+              src={podcastData.cover} 
               alt="Podcast Cover" 
             />
             <div className={styles.podcastDetails}>
-              <h3 className={styles.podcastEpisodeTitle}>PIMNAS BLABLABLA</h3>
-              <span className={styles.podcastEpisodeDate}>Dec 31. COMPCAST (Computer Bla bla bla)</span>
+              <h3 className={styles.podcastEpisodeTitle}>{podcastData.title}</h3>
+              <span className={styles.podcastEpisodeDate}>{podcastData.subtitle}</span>
             </div>
           </div>
         </div>

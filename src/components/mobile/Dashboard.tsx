@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MobileHeader from "./Header";
 import MobileFooter from "./Footer";
 import styles from "../style/mobile/Dashboard.module.css";
+import { latestUpdates, infoLomba, mobileGalleryImages, companyProfileVideo, podcastData } from "@/data/siteData";
 
 export default function MobileDashboard() {
+  const router = useRouter();
   const handleLinkClick = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -102,23 +105,30 @@ export default function MobileDashboard() {
             </div>
 
             <div className={styles.cardsGrid}>
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/4b10174df7fcbc750eb2099d9ba6d96b67de89fe?width=1128" 
-                  alt="Workshop IoT" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>ACADEMIC</span>
+              {latestUpdates.map((update, idx) => (
+                <div 
+                  key={`update-${idx}`} 
+                  className={styles.updateCard}
+                  onClick={() => router.push(`/artikel/${update.id}`)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img 
+                    className={styles.cardImage} 
+                    src={update.image} 
+                    alt={update.title} 
+                  />
+                  <div className={styles.cardOverlay}>
+                    <div className={styles.cardBadge}>
+                      <span className={styles.cardBadgeText}>{update.badge}</span>
+                    </div>
+                    <h3 className={styles.cardTitle}>{update.title}</h3>
+                    <p className={styles.cardDesc}>
+                      {update.desc}
+                    </p>
+                    <span className={styles.cardDate}>{update.date}</span>
                   </div>
-                  <h3 className={styles.cardTitle}>Workshop Internet of Things</h3>
-                  <p className={styles.cardDesc}>
-                    Mengenal lebih dalam tentang implementasi sensor dan kontrol jarak jauh menggunakan NodeMCU.
-                  </p>
-                  <span className={styles.cardDate}>12 MEI 2026</span>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -132,23 +142,30 @@ export default function MobileDashboard() {
             </div>
 
             <div className={styles.cardsGrid}>
-              <div className={styles.updateCard}>
-                <img 
-                  className={styles.cardImage} 
-                  src="https://api.builder.io/api/v1/image/assets/TEMP/ce1f1857c66e3a88562c2bb0889d75e745e77b93?width=1128" 
-                  alt="Gemastik XVII" 
-                />
-                <div className={styles.cardOverlay}>
-                  <div className={styles.cardBadge}>
-                    <span className={styles.cardBadgeText}>ACADEMIC</span>
+              {infoLomba.map((lomba, idx) => (
+                <div 
+                  key={`lomba-${idx}`} 
+                  className={styles.updateCard}
+                  onClick={() => router.push(`/artikel/${lomba.id}`)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img 
+                    className={styles.cardImage} 
+                    src={lomba.image} 
+                    alt={lomba.title} 
+                  />
+                  <div className={styles.cardOverlay}>
+                    <div className={styles.cardBadge}>
+                      <span className={styles.cardBadgeText}>{lomba.badge}</span>
+                    </div>
+                    <h3 className={styles.cardTitle}>{lomba.title}</h3>
+                    <p className={styles.cardDesc}>
+                      {lomba.desc}
+                    </p>
+                    <span className={styles.cardDate}>{lomba.date}</span>
                   </div>
-                  <h3 className={styles.cardTitle}>Gemastik XVII</h3>
-                  <p className={styles.cardDesc}>
-                    Pagelaran Mahasiswa Nasional Bidang Teknologi Informasi dan Komunikasi.
-                  </p>
-                  <span className={styles.cardDate}>12 MEI 2026</span>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -162,21 +179,14 @@ export default function MobileDashboard() {
         </div>
 
         <div className={styles.galleryGrid}>
-          <img 
-            className={styles.galleryImg} 
-            src="https://api.builder.io/api/v1/image/assets/TEMP/4cc5ea980c2d5691be941497b7afd164a06fd989?width=532" 
-            alt="Gallery 1" 
-          />
-          <img 
-            className={styles.galleryImg} 
-            src="https://api.builder.io/api/v1/image/assets/TEMP/def4ddb710cad17e4d425add92ba4c36035f33a4?width=532" 
-            alt="Gallery 2" 
-          />
-          <img 
-            className={styles.galleryImg} 
-            src="https://api.builder.io/api/v1/image/assets/TEMP/d75fba9a33be176813554cfccca0e0fa2224d69c?width=875" 
-            alt="Gallery 3" 
-          />
+          {mobileGalleryImages.map((img, idx) => (
+            <img 
+              key={`gallery-${idx}`}
+              className={styles.galleryImg} 
+              src={img.src} 
+              alt={img.alt} 
+            />
+          ))}
         </div>
       </section>
 
@@ -191,7 +201,7 @@ export default function MobileDashboard() {
           <div className={styles.videoWrapper} onClick={() => alert("Menampilkan video profil kabinet...")}>
             <img 
               className={styles.videoThumbnail} 
-              src="https://api.builder.io/api/v1/image/assets/TEMP/049acb280b18e4414da08d88d56c71301f45e978?width=1957" 
+              src={companyProfileVideo.thumbnail} 
               alt="Video Thumbnail" 
             />
             <svg 
@@ -221,12 +231,12 @@ export default function MobileDashboard() {
           <div className={styles.podcastPlayer}>
             <img 
               className={styles.podcastCover} 
-              src="https://api.builder.io/api/v1/image/assets/TEMP/0198523cf679b61c923104bb61dcb5a3f40b677a?width=432" 
+              src={podcastData.cover} 
               alt="Podcast Cover" 
             />
             <div className={styles.podcastDetails}>
-              <h3 className={styles.podcastEpisodeTitle}>PIMNAS BLABLABLA</h3>
-              <span className={styles.podcastEpisodeDate}>Dec 31. COMPCAST</span>
+              <h3 className={styles.podcastEpisodeTitle}>{podcastData.title}</h3>
+              <span className={styles.podcastEpisodeDate}>{podcastData.subtitle}</span>
             </div>
           </div>
         </div>

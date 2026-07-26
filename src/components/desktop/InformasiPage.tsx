@@ -1,19 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import DesktopHeader from "./Header";
 import DesktopFooter from "./Footer";
 import styles from "../style/desktop/Informasi.module.css";
 
-export interface Article {
-  id: string;
-  badge: string;
-  title: string;
-  desc: string;
-  date: string;
-  image: string;
-  type: "Artikel" | "Info_Lomba" | "Prestasi";
-}
+import type { Article } from "@/data/siteData";
+export type { Article };
 
 interface InformasiPageProps {
   category: "ristek" | "kesma" | "tekkom";
@@ -22,6 +16,7 @@ interface InformasiPageProps {
 }
 
 export default function DesktopInformasiPage({ category, subtitle, articles }: InformasiPageProps) {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<"All" | "Artikel" | "Info_Lomba" | "Prestasi">("All");
   const [sortBy, setSortBy] = useState<"A TO Z" | "Z TO A" | "NEWEST" | "OLDEST">("NEWEST");
@@ -190,7 +185,12 @@ export default function DesktopInformasiPage({ category, subtitle, articles }: I
         {paginatedArticles.length > 0 ? (
           <div className={styles.cardsGrid}>
             {paginatedArticles.map((art) => (
-              <div key={art.id} className={styles.infoCard}>
+              <div 
+                key={art.id} 
+                className={styles.infoCard}
+                onClick={() => router.push(`/artikel/${art.id}`)}
+                style={{ cursor: "pointer" }}
+              >
                 {/* Top Left category badge */}
                 <span className={styles.cardBadge}>{art.badge}</span>
 

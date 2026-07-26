@@ -1,0 +1,200 @@
+.lombaPage {
+  min-height: 100vh;
+  background: #F0F0F0;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  padding: 1.25rem 1rem 3.5rem 1rem;
+  flex: 1;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(100, 100, 100, 0.7);
+  font-family: var(--font-sometype-mono), monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem 0;
+}
+
+.backIcon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.posterWrapper {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 2px 4px 18px rgba(0, 0, 0, 0.2);
+  background: #D9D9D9;
+}
+
+.posterImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 70 / 87;
+  object-fit: cover;
+  display: block;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.headerCard {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  color: #000000;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.actionRow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.85rem;
+}
+
+.btnRegister {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #155C9D 0%, #2F83AF 100%);
+  color: #FFFFFF;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(21, 92, 157, 0.25);
+}
+
+.btnGuidebook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #2C2C2C 0%, #494949 100%);
+  color: #FFFFFF;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btnIcon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.detailsCard {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 1.75rem 1.25rem;
+  box-shadow: 2px 4px 16px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.detailsHeader {
+  color: #000000;
+  font-family: var(--font-sometype-mono), monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.specsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.specItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.iconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(38, 169, 238, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.specIcon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.specText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.specLabel {
+  color: rgba(100, 100, 100, 0.65);
+  font-family: var(--font-sometype-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.specValue {
+  color: #000000;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  word-break: break-word;
+}
